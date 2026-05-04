@@ -1,0 +1,506 @@
+# Simple workflow for deploying static content to GitHub Pages
+name: Deploy static content to Pages
+
+on:
+  # Runs on pushes targeting the default branch
+  push:
+    branches: ["main"]
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+# Sets permissions of the GITHUB_TOKEN to allow deployment to GitHub Pages
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow only one concurrent deployment, skipping runs queued between the run in-progress and latest queued.
+# However, do NOT cancel in-progress runs as we want to allow these production deployments to complete.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  # Single deploy job since we're just deploying
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Upload entire repository
+          path: '.'
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: <style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#0a0a0a;--black2:#111;--black3:#1a1a1a;--white:#ffffff;--offwhite:#f5f5f5;--gray1:#e8e8e8;--gray2:#999;--gray3:#555;--accent:#ffffff}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--black);color:var(--white);overflow-x:hidden}
+
+nav{background:var(--black);border-bottom:1px solid #222;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.4rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--white)}
+.nav-logo span{color:var(--white);opacity:0.4;font-weight:400}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--gray2);text-decoration:none;font-size:0.8rem;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--white);color:var(--black);padding:0.55rem 1.4rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:background 0.2s,color 0.2s}
+.nav-cta:hover{background:var(--gray1);color:var(--black)}
+
+.hero{min-height:100vh;background:var(--black);display:flex;align-items:center;position:relative;overflow:hidden;padding:6rem 2rem 4rem}
+.hero-lines{position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,transparent,transparent 79px,rgba(255,255,255,0.03) 80px);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.hero-tag{display:inline-block;border:1px solid #333;padding:0.3rem 0.8rem;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray2);margin-bottom:1.5rem}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(3.5rem,7vw,6rem);line-height:0.95;text-transform:uppercase;letter-spacing:-0.01em;margin-bottom:1.5rem}
+.hero h1 .line2{color:var(--gray2)}
+.hero-sub{font-size:1rem;line-height:1.7;color:var(--gray2);max-width:420px;margin-bottom:2.5rem;font-weight:300}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.btn-white{background:var(--white);color:var(--black);padding:0.9rem 2.2rem;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:background 0.15s}
+.btn-white:hover{background:var(--gray1)}
+.btn-outline{background:transparent;color:var(--white);padding:0.9rem 2.2rem;border:1px solid #333;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;display:inline-block;transition:border-color 0.15s,color 0.15s}
+.btn-outline:hover{border-color:var(--white)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#222;border:1px solid #222}
+.stat{background:var(--black);padding:1.25rem 1rem;text-align:center}
+.stat-n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2.2rem;color:var(--white)}
+.stat-l{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray3);margin-top:0.2rem}
+.hero-right{display:flex;flex-direction:column;gap:0}
+.hero-panel{background:var(--black2);border:1px solid #222;padding:1.5rem;margin-bottom:1px;display:flex;align-items:center;gap:1.25rem;transition:border-color 0.2s;cursor:default}
+.hero-panel:hover{border-color:#444}
+.panel-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;color:#333;width:40px;flex-shrink:0}
+.panel-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1rem;letter-spacing:0.06em;text-transform:uppercase;color:var(--white)}
+.panel-desc{font-size:0.8rem;color:var(--gray3);margin-top:0.2rem;font-weight:300}
+
+section{padding:5rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+.sec-label{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray3);margin-bottom:0.75rem;border-left:2px solid var(--white);padding-left:0.75rem}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(2.5rem,5vw,4rem);line-height:0.95;text-transform:uppercase;margin-bottom:1rem}
+.sec-title.dark{color:var(--black)}
+.sec-sub{font-size:0.95rem;line-height:1.7;color:var(--gray2);max-width:520px;font-weight:300}
+.sec-sub.dark{color:var(--gray3)}
+.divider{width:100%;height:1px;background:#1a1a1a;margin:0}
+
+#about{background:var(--offwhite)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.about-box{background:var(--black);padding:3rem 2.5rem}
+.about-box h3{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.8rem;text-transform:uppercase;color:var(--white);margin-bottom:0.75rem;line-height:1.1}
+.about-box p{color:var(--gray2);font-size:0.9rem;line-height:1.7;font-weight:300}
+.about-tagline{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;text-transform:uppercase;color:var(--black);line-height:0.95;margin:2rem 0 1rem}
+.about-text p{font-size:0.9rem;line-height:1.8;color:#444;margin-bottom:1rem;font-weight:300}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:1.5rem}
+.val{display:flex;align-items:center;gap:0.6rem;font-size:0.8rem;font-weight:500;color:var(--black);letter-spacing:0.05em;text-transform:uppercase}
+.val::before{content:'';width:4px;height:4px;background:var(--black);flex-shrink:0}
+
+#services{background:var(--black)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#222;margin-top:3rem}
+.svc{background:var(--black);padding:2.5rem 2rem;transition:background 0.2s}
+.svc:hover{background:var(--black2)}
+.svc.featured{background:var(--white)}
+.svc-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;color:#1a1a1a;line-height:1;margin-bottom:1.5rem}
+.svc.featured .svc-num{color:var(--gray1)}
+.svc-name{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.4rem;text-transform:uppercase;letter-spacing:0.04em;color:var(--white);margin-bottom:0.4rem}
+.svc.featured .svc-name{color:var(--black)}
+.svc-desc{font-size:0.83rem;color:var(--gray3);line-height:1.6;margin-bottom:1.5rem;font-weight:300}
+.svc.featured .svc-desc{color:#555}
+.svc-list{list-style:none;margin-bottom:2rem}
+.svc-list li{font-size:0.8rem;color:var(--gray3);padding:0.45rem 0;border-bottom:1px solid #1a1a1a;display:flex;align-items:center;gap:0.5rem}
+.svc.featured .svc-list li{color:#555;border-bottom-color:var(--gray1)}
+.svc-list li::before{content:'';width:4px;height:4px;background:#333;flex-shrink:0}
+.svc.featured .svc-list li::before{background:#bbb}
+.svc-price{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:2rem;color:var(--white);margin-bottom:1.25rem}
+.svc.featured .svc-price{color:var(--black)}
+.svc-price span{font-family:'Barlow',sans-serif;font-size:0.8rem;color:var(--gray3);font-weight:400}
+.svc.featured .svc-price span{color:#888}
+.svc-btn{display:block;text-align:center;padding:0.75rem;border:1px solid #333;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--white);transition:all 0.2s}
+.svc.featured .svc-btn{background:var(--black);color:var(--white);border-color:var(--black)}
+.svc-btn:hover{background:var(--white);color:var(--black);border-color:var(--white)}
+.svc.featured .svc-btn:hover{background:#333}
+.featured-tag{display:inline-block;background:var(--black);color:var(--white);font-size:0.65rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.25rem 0.6rem;margin-bottom:1rem;font-weight:600}
+
+#portfolio{background:var(--black3)}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#111;margin-top:3rem}
+.port-item{aspect-ratio:4/5;background:var(--black2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0.5rem;position:relative;overflow:hidden;cursor:pointer}
+.port-item:hover .port-hover{opacity:1}
+.port-inner{display:flex;flex-direction:column;align-items:center;gap:0.4rem}
+.port-play{width:36px;height:36px;border:1px solid #333;display:flex;align-items:center;justify-content:center}
+.port-play svg{width:14px;height:14px;fill:#444}
+.port-label{font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;color:#333}
+.port-hover{position:absolute;inset:0;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;gap:0.4rem}
+.port-hover span{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:0.9rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--black)}
+.port-note{text-align:center;margin-top:1.5rem;font-size:0.8rem;color:#333;font-style:italic}
+
+#pricing{background:var(--black)}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#222;margin-top:3rem}
+.price-card{background:var(--black);padding:2.5rem 2rem}
+.price-card.pop{background:#111;border-top:2px solid var(--white)}
+.price-tier{font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gray3);margin-bottom:0.4rem}
+.price-name{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.6rem;text-transform:uppercase;color:var(--white);margin-bottom:0.5rem}
+.price-desc{font-size:0.82rem;color:var(--gray3);line-height:1.6;margin-bottom:1.5rem;font-weight:300}
+.price-num{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:3rem;color:var(--white);line-height:1;margin-bottom:1.5rem}
+.price-num sup{font-size:1.3rem;vertical-align:super}
+.price-list{list-style:none;margin-bottom:2rem}
+.price-list li{font-size:0.82rem;color:var(--gray3);padding:0.5rem 0;border-bottom:1px solid #1a1a1a;display:flex;align-items:center;gap:0.5rem;font-weight:300}
+.price-list li::before{content:'';width:4px;height:4px;background:#333;flex-shrink:0}
+.price-btn{display:block;text-align:center;padding:0.8rem;border:1px solid #333;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;color:var(--white);transition:all 0.2s}
+.price-card.pop .price-btn{background:var(--white);color:var(--black);border-color:var(--white)}
+.price-btn:hover{background:var(--white);color:var(--black)}
+.price-card.pop .price-btn:hover{background:var(--gray1)}
+
+#contact{background:var(--black2)}
+.contact-top{text-align:center;margin-bottom:4rem}
+.contact-top .sec-sub{margin:0 auto}
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+.cinfo-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:2rem;padding-bottom:2rem;border-bottom:1px solid #1a1a1a}
+.cinfo-item:last-child{border-bottom:none}
+.cinfo-icon{width:36px;height:36px;border:1px solid #2a2a2a;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cinfo-icon svg{width:16px;height:16px;stroke:#555;fill:none;stroke-width:1.5}
+.cinfo-label{font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray3);margin-bottom:0.25rem}
+.cinfo-val{font-size:0.9rem;color:var(--white);font-weight:400}
+.cform{background:var(--black);border:1px solid #222;padding:2.5rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray3);margin-bottom:0.4rem}
+.fg input,.fg select,.fg textarea{width:100%;background:#0f0f0f;border:1px solid #222;padding:0.75rem 1rem;color:var(--white);font-family:'Barlow',sans-serif;font-size:0.88rem;font-weight:300;outline:none;transition:border-color 0.2s}
+.fg input::placeholder,.fg textarea::placeholder{color:#333}
+.fg select option{background:var(--black)}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:#444}
+.fg textarea{resize:vertical;min-height:110px}
+.fsub{width:100%;background:var(--white);color:var(--black);border:none;padding:1rem;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;transition:background 0.2s;margin-top:0.5rem}
+.fsub:hover{background:var(--gray1)}
+
+.referral-bar{background:#111;border:1px solid #1e1e1e;padding:2rem 2.5rem;margin-top:3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.ref-text h3{font-family:'Barlow Condensed',sans-serif;font-weight:800;font-size:1.3rem;text-transform:uppercase;color:var(--white);margin-bottom:0.2rem}
+.ref-text p{font-size:0.82rem;color:var(--gray3);font-weight:300}
+.ref-badge{background:var(--white);color:var(--black);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:0.85rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.6rem 1.5rem}
+
+footer{background:var(--black);border-top:1px solid #1a1a1a;padding:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.foot-logo{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:1.1rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--white)}
+footer p{font-size:0.75rem;color:#333}
+.foot-tagline{font-family:'Barlow Condensed',sans-serif;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;color:#333}
+
+@media(max-width:768px){
+.hero-inner,.about-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+.svc-grid,.port-grid,.price-grid{grid-template-columns:1fr}
+.frow{grid-template-columns:1fr}
+.nav-links{display:none}
+.referral-bar{flex-direction:column}
+footer{flex-direction:column;text-align:center}
+}
+</style>
+
+<nav>
+  <div class="nav-logo">Free Touch <span>/</span> Media</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Book Now</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag">Soccer Highlight Specialists</div>
+      <h1>Get Seen.<br><span class="line2">Get</span><br>Recruited.</h1>
+      <p class="hero-sub">Professional highlight videos and soccer CVs for serious athletes — from high school to college to pro.</p>
+      <div class="hero-btns">
+        <a href="#pricing" class="btn-white">View Packages</a>
+        <a href="#portfolio" class="btn-outline">See Our Work</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-n">50+</div><div class="stat-l">Athletes</div></div>
+        <div class="stat"><div class="stat-n">48H</div><div class="stat-l">Turnaround</div></div>
+        <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Custom</div></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-panel">
+        <div class="panel-num">01</div>
+        <div>
+          <div class="panel-title">Highlight Videos</div>
+          <div class="panel-desc">Cinematic reels that showcase your best moments</div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-num">02</div>
+        <div>
+          <div class="panel-title">Professional Soccer CV</div>
+          <div class="panel-desc">Built for coaches — stats, positions, achievements</div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-num">03</div>
+        <div>
+          <div class="panel-title">Recruiting Bundle</div>
+          <div class="panel-desc">Video + CV + social cut — the full package</div>
+        </div>
+      </div>
+      <div class="hero-panel">
+        <div class="panel-num">04</div>
+        <div>
+          <div class="panel-title">Referral Reward</div>
+          <div class="panel-desc">Refer a teammate — earn a free CV</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="about-tagline">Born for<br>the game.</div>
+        <div class="about-text">
+          <p>Free Touch Media was built for athletes who deserve more than a shaky phone clip. We combine elite editing craft with deep soccer knowledge — because we understand what coaches are actually looking for.</p>
+          <p>Every highlight reel is custom-built around your strengths. Every CV is designed to get opened, read, and remembered.</p>
+        </div>
+        <div class="values">
+          <div class="val">Soccer-specific editing</div>
+          <div class="val">Fast turnaround</div>
+          <div class="val">Coach-optimized</div>
+          <div class="val">Revisions included</div>
+          <div class="val">Professional CVs</div>
+          <div class="val">Referral rewards</div>
+        </div>
+      </div>
+      <div>
+        <div class="about-box">
+          <h3>High School.<br>College.<br>Pro.</h3>
+          <p>Whether you're trying to get recruited, transfer programs, or catch the eye of a scout — Free Touch Media gives you the tools to be seen. We don't do templates. Every athlete gets a video built from scratch.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <div class="sec-label">What We Offer</div>
+    <h2 class="sec-title">Our Services</h2>
+    <div class="svc-grid">
+      <div class="svc">
+        <div class="svc-num">01</div>
+        <div class="svc-name">Highlight Video</div>
+        <p class="svc-desc">A professionally edited reel built around your strongest moments — the kind coaches actually watch start to finish.</p>
+        <ul class="svc-list">
+          <li>2–5 minute custom edit</li>
+          <li>Music sync & color grade</li>
+          <li>Name & position title card</li>
+          <li>1 round of revisions</li>
+          <li>HD delivery in 48 hrs</li>
+        </ul>
+        <div class="svc-price">From $175 <span>/ video</span></div>
+        <a href="#contact" class="svc-btn">Book Now</a>
+      </div>
+      <div class="svc featured">
+        <div class="featured-tag">Most Popular</div>
+        <div class="svc-num">02</div>
+        <div class="svc-name">Recruiting Bundle</div>
+        <p class="svc-desc">The complete package — highlight video, professional CV, and a social cut. Everything a coach needs to evaluate you.</p>
+        <ul class="svc-list">
+          <li>Full highlight video (4–5 min)</li>
+          <li>Professional soccer CV</li>
+          <li>60-sec social media cut</li>
+          <li>2 rounds of revisions</li>
+          <li>Priority 36 hr delivery</li>
+        </ul>
+        <div class="svc-price">$349 <span>/ bundle</span></div>
+        <a href="#contact" class="svc-btn">Book Bundle</a>
+      </div>
+      <div class="svc">
+        <div class="svc-num">03</div>
+        <div class="svc-name">Soccer CV</div>
+        <p class="svc-desc">A polished one-page soccer CV with your stats, positions, achievements, and contact info — ready to send to any program.</p>
+        <ul class="svc-list">
+          <li>Custom designed layout</li>
+          <li>Stats & achievements</li>
+          <li>Coach references section</li>
+          <li>PDF & editable formats</li>
+          <li>Free when you refer a client</li>
+        </ul>
+        <div class="svc-price">$75 <span>/ CV</span></div>
+        <a href="#contact" class="svc-btn">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="portfolio">
+  <div class="container">
+    <div class="sec-label">Our Work</div>
+    <h2 class="sec-title">Highlights That<br>Get Athletes Noticed.</h2>
+    <div class="port-grid">
+      <div class="port-item">
+        <div class="port-inner">
+          <div class="port-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="port-label">Midfielder — Club</div>
+        </div>
+        <div class="port-hover"><span>Watch Reel</span></div>
+      </div>
+      <div class="port-item">
+        <div class="port-inner">
+          <div class="port-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="port-label">Forward — U18</div>
+        </div>
+        <div class="port-hover"><span>Watch Reel</span></div>
+      </div>
+      <div class="port-item">
+        <div class="port-inner">
+          <div class="port-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="port-label">Defender — Academy</div>
+        </div>
+        <div class="port-hover"><span>Watch Reel</span></div>
+      </div>
+      <div class="port-item">
+        <div class="port-inner">
+          <div class="port-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="port-label">Winger — U16</div>
+        </div>
+        <div class="port-hover"><span>Watch Reel</span></div>
+      </div>
+      <div class="port-item">
+        <div class="port-inner">
+          <div class="port-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="port-label">Striker — High School</div>
+        </div>
+        <div class="port-hover"><span>Watch Reel</span></div>
+      </div>
+      <div class="port-item">
+        <div class="port-inner">
+          <div class="port-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+          <div class="port-label">Goalkeeper — Club</div>
+        </div>
+        <div class="port-hover"><span>Watch Reel</span></div>
+      </div>
+    </div>
+    <p class="port-note">Replace placeholders with real video thumbnails linked to your YouTube reels</p>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container">
+    <div class="sec-label">Pricing</div>
+    <h2 class="sec-title">Simple.<br>Transparent.</h2>
+    <div class="price-grid">
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-name">Basic Highlight</div>
+        <p class="price-desc">Perfect for players just starting their recruiting journey.</p>
+        <div class="price-num"><sup>$</sup>175</div>
+        <ul class="price-list">
+          <li>2–3 minute highlight reel</li>
+          <li>Music & color grade</li>
+          <li>Intro title card</li>
+          <li>1 revision</li>
+          <li>HD delivery in 48 hrs</li>
+        </ul>
+        <a href="#contact" class="price-btn">Book Now</a>
+      </div>
+      <div class="price-card pop">
+        <div class="price-tier">Best Value</div>
+        <div class="price-name">Recruiting Bundle</div>
+        <p class="price-desc">Everything you need to get in front of college coaches.</p>
+        <div class="price-num"><sup>$</sup>349</div>
+        <ul class="price-list">
+          <li>Full highlight video (4–5 min)</li>
+          <li>Professional soccer CV</li>
+          <li>Social media short cut</li>
+          <li>2 revisions</li>
+          <li>Priority 36 hr delivery</li>
+        </ul>
+        <a href="#contact" class="price-btn">Book Bundle</a>
+      </div>
+      <div class="price-card">
+        <div class="price-tier">Add-On</div>
+        <div class="price-name">Soccer CV Only</div>
+        <p class="price-desc">Already have a video? Add a polished CV to complete your profile.</p>
+        <div class="price-num"><sup>$</sup>75</div>
+        <ul class="price-list">
+          <li>Custom layout design</li>
+          <li>Stats & positions</li>
+          <li>Coach references</li>
+          <li>PDF + editable file</li>
+          <li>Free with a referral</li>
+        </ul>
+        <a href="#contact" class="price-btn">Book Now</a>
+      </div>
+    </div>
+    <div class="referral-bar">
+      <div class="ref-text">
+        <h3>Refer a teammate. Get a free CV.</h3>
+        <p>Send a friend who books with us — we'll build your professional soccer CV at no charge.</p>
+      </div>
+      <div class="ref-badge">Referral Program</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-top">
+      <div class="sec-label" style="display:inline-block">Get In Touch</div>
+      <h2 class="sec-title" style="margin-top:0.5rem">Ready to get<br>your reel made?</h2>
+      <p class="sec-sub">Fill out the form — we'll respond within 24 hours to get your project started.</p>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="cinfo-label">Email</div><div class="cinfo-val">freetouchmedia@gmail.com</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div><div class="cinfo-label">Instagram</div><div class="cinfo-val">@freetouchmedia</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg></div>
+          <div><div class="cinfo-label">Turnaround</div><div class="cinfo-val">48 hrs standard · 36 hrs priority</div></div>
+        </div>
+        <div class="cinfo-item">
+          <div class="cinfo-icon"><svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75,15.02 15.5,12 9.75,8.98 9.75,15.02"/></svg></div>
+          <div><div class="cinfo-label">YouTube</div><div class="cinfo-val">youtube.com/@freetouchmedia</div></div>
+        </div>
+      </div>
+      <div class="cform">
+        <div class="frow">
+          <div class="fg"><label>First Name</label><input type="text" placeholder="Carlos"></div>
+          <div class="fg"><label>Last Name</label><input type="text" placeholder="Contreras"></div>
+        </div>
+        <div class="fg"><label>Email</label><input type="email" placeholder="you@email.com"></div>
+        <div class="fg">
+          <label>Service</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Basic Highlight Video — $175</option>
+            <option>Recruiting Bundle (Video + CV) — $349</option>
+            <option>Soccer CV Only — $75</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="fg"><label>Tell us about your player</label><textarea placeholder="Position, age, level (high school / club / college), and what you're trying to achieve..."></textarea></div>
+        <button class="fsub">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">Free Touch Media</div>
+  <div class="foot-tagline">Get Seen. Get Recruited.</div>
+  <p>© 2026 Free Touch Media</p>
+</footer>actions/deploy-pages@v5
